@@ -1,0 +1,6 @@
+{
+  "name": "ataaDEV — Katalog APK Mod",
+  "description": "Katalog rilis APK mod kurasi ataaDEV dengan informasi versi, ukuran byte, verifikasi SHA-256 lokal, panduan instalasi, dan kontak resmi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
