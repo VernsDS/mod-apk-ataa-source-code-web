@@ -27,7 +27,7 @@ const GUIDE_SECTIONS = [
     num: '03',
     title: 'Mengatasi Konflik Tanda Tangan Play Store',
     body: [
-      'Android menolak pemasangan jika dua APK memiliki nama paket sama tetapi kunci tanda tangan digital (signature) berbeda — misalnya antara rilis asli Google Play Store dan APK mod.',
+      'Android menolak pemasangan jika dua APK memiliki nama paket sama tetapi kunci tanda tangan digital (signature) berbeda, misalnya antara rilis asli Google Play Store dan APK mod.',
       'Apabila muncul galat Aplikasi tidak terinstal atau Paket bertentangan, pastikan data penting sudah dicadangkan, hapus versi sebelumnya, lalu pasang APK baru.',
       'Nonaktifkan pembaruan otomatis Play Store untuk game terkait agar versi mod tidak tertimpa kembali.',
     ],
@@ -46,7 +46,7 @@ export function InstallGuidePage({ onNavigate }: InstallGuidePageProps) {
   const latestMod = MOD_CATALOG[0];
 
   usePageSeo({
-    title: 'Cara Install & Update Save Aman — ataaDEV',
+    title: 'Cara Install & Update Save Aman · ataaDEV',
     description:
       'Panduan lengkap pemasangan APK mod ataaDEV, pencadangan ekspor/impor save, penyelesaian konflik tanda tangan Play Store, dan verifikasi SHA-256.',
     path: '/cara-install',

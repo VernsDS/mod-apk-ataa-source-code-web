@@ -154,7 +154,7 @@ export function ShaVerifier({ expectedHash }: ShaVerifierProps) {
               <div className="space-y-2">
                 <div className="flex items-center gap-2 font-medium text-[#C8A45D]">
                   <FileCheck2 className="h-4 w-4 shrink-0" />
-                  <span>Cocok — File asli sesuai rilis ataaDEV</span>
+                  <span>Cocok: File asli sesuai rilis ataaDEV</span>
                 </div>
                 <p className="font-mono text-xs text-[#A6A295]">
                   {verify.fileName} · {verify.fileSize.toLocaleString('id-ID')} byte
@@ -167,7 +167,7 @@ export function ShaVerifier({ expectedHash }: ShaVerifierProps) {
               <div className="space-y-2">
                 <div className="flex items-center gap-2 font-medium text-[#F2F0E8]">
                   <ShieldAlert className="h-4 w-4 shrink-0 text-[#C8A45D]" />
-                  <span>Tidak cocok — Hash file berbeda dari rilis resmi</span>
+                  <span>Tidak cocok: Hash file berbeda dari rilis resmi</span>
                 </div>
                 <p className="font-mono text-xs text-[#A6A295]">
                   {verify.fileName} · {verify.fileSize.toLocaleString('id-ID')} byte

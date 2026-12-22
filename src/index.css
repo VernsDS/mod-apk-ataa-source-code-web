@@ -80,3 +80,8 @@ h1, h2, h3, h4 {
     scroll-behavior: auto !important;
   }
 }
+
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
+}

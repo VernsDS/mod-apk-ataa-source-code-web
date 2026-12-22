@@ -94,9 +94,13 @@ export function RedirectModal({ mod, onClose }: RedirectModalProps) {
 
             <div className="mt-5 space-y-2 text-sm text-[#A6A295]">
               <p className="text-[#F2F0E8]">{mod.shortName}</p>
-              <p className="font-mono text-xs text-[#787366]">
-                {mod.version} · {mod.sizeMBLabel} ({mod.sizeBytesFormatted})
-              </p>
+              {(mod.version || mod.sizeMBLabel) && (
+                <p className="font-mono text-xs text-[#787366]">
+                  {[mod.version, mod.sizeMBLabel ? `${mod.sizeMBLabel}${mod.sizeBytesFormatted ? ` (${mod.sizeBytesFormatted})` : ''}` : null]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </p>
+              )}
             </div>
 
             {/* Countdown bar using compositor-only transform */}

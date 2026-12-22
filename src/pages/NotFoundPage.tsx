@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
+import FuzzyText from '../components/FuzzyText';
 import { MOD_CATALOG, SITE_CONFIG } from '../data/mods';
 import { usePageSeo } from '../lib/seo';
 
@@ -11,7 +12,7 @@ export function NotFoundPage({ missingPath, onNavigate }: NotFoundPageProps) {
   const latestMod = MOD_CATALOG[0];
 
   usePageSeo({
-    title: '404 — Halaman Tidak Ditemukan · ataaDEV',
+    title: '404 · Halaman Tidak Ditemukan · ataaDEV',
     description: 'Halaman yang kamu cari tidak tersedia di katalog ataaDEV.',
     path: missingPath,
     noIndex: true,
@@ -31,9 +32,36 @@ export function NotFoundPage({ missingPath, onNavigate }: NotFoundPageProps) {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#090908]/70 via-[#090908]/85 to-[#090908]"
       />
 
-      <div className="relative mx-auto max-w-[1160px] px-5 py-24 sm:px-8 sm:py-32">
-        <p className="font-mono text-sm text-[#C8A45D]">404</p>
-        <h1 className="mt-3 max-w-xl font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight text-[#F2F0E8]">
+      <div className="relative mx-auto max-w-[1160px] px-5 py-20 sm:px-8 sm:py-28">
+        <div className="-ml-[50px] overflow-x-clip">
+          <FuzzyText
+            color="#C8A45D"
+            fontFamily="Outfit, sans-serif"
+            fontSize="clamp(4rem, 12vw, 8rem)"
+            fontWeight={900}
+            colorSplit={0}
+            trigger="hover"
+            direction="horizontal"
+            baseIntensity={0.2}
+            hoverIntensity={0.5}
+            fuzzRange={30}
+            sliceSize={1}
+            fps={60}
+            transitionDuration={0}
+            intro={true}
+            introDuration={1400}
+            letterSpacing={0}
+            enableHover={true}
+            clickEffect={false}
+            glitchMode={false}
+            glitchInterval={2000}
+            glitchDuration={200}
+          >
+            404
+          </FuzzyText>
+        </div>
+
+        <h1 className="mt-2 max-w-xl font-display text-[clamp(1.8rem,4vw,2.75rem)] font-semibold leading-tight text-[#F2F0E8]">
           Halaman tidak ditemukan.
         </h1>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-[#A6A295]">

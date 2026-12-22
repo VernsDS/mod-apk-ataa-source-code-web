@@ -7,7 +7,7 @@ interface TermsPageProps {
 
 export function TermsPage({ onNavigate }: TermsPageProps) {
   usePageSeo({
-    title: 'Syarat & Ketentuan — ataaDEV',
+    title: 'Syarat & Ketentuan · ataaDEV',
     description:
       'Syarat dan ketentuan penggunaan katalog APK mod ataaDEV, tanggung jawab pengguna, tautan unduhan eksternal, dan batasan layanan.',
     path: '/syarat-ketentuan',

@@ -77,26 +77,33 @@ export function usePageSeo({ title, description, path, noIndex = false, mod }: S
     ];
 
     if (mod) {
-      graph.push({
+      const appNode: Record<string, unknown> = {
         '@type': 'SoftwareApplication',
         name: mod.name,
         operatingSystem: 'Android',
         applicationCategory: 'GameApplication',
-        softwareVersion: `${mod.version} (${mod.versionCode})`,
-        fileSize: `${mod.sizeBytes} B`,
         url: canonicalUrl,
         description: mod.tagline,
         image: ogImage,
-        author: {
-          '@type': 'Organization',
-          name: SITE_CONFIG.brand,
-        },
+        author: mod.modBy
+          ? { '@type': 'Person', name: mod.modBy }
+          : { '@type': 'Organization', name: SITE_CONFIG.brand },
         offers: {
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'IDR',
         },
-      });
+      };
+      if (mod.version) {
+        appNode.softwareVersion =
+          mod.versionCode !== undefined
+            ? `${mod.version} (${mod.versionCode})`
+            : mod.version;
+      }
+      if (mod.sizeBytes !== undefined) {
+        appNode.fileSize = `${mod.sizeBytes} B`;
+      }
+      graph.push(appNode);
     }
 
     script.textContent = JSON.stringify({

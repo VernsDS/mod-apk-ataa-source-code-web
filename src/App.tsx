@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Footer } from './components/Footer';
+import { GyroscopeCursor } from './components/GyroscopeCursor';
 import { Header } from './components/Header';
 import { RedirectModal } from './components/RedirectModal';
 import { getModBySlug, type ModRelease } from './data/mods';
@@ -82,6 +83,7 @@ export default function App() {
         {pageNode}
         <Footer onNavigate={navigate} hasStickyBar={Boolean(matchedMod)} />
         <RedirectModal mod={downloadTarget} onClose={handleCloseModal} />
+        <GyroscopeCursor />
       </div>
     </MotionConfig>
   );

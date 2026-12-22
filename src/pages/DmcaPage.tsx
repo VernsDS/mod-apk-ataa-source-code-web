@@ -3,7 +3,7 @@ import { usePageSeo } from '../lib/seo';
 
 export function DmcaPage() {
   usePageSeo({
-    title: 'Kebijakan DMCA — ataaDEV',
+    title: 'Kebijakan DMCA · ataaDEV',
     description:
       'Prosedur laporan hak cipta dan permintaan penghapusan tautan (DMCA) pada katalog ataaDEV.',
     path: '/dmca',
@@ -42,7 +42,7 @@ export function DmcaPage() {
                 Email bisnis:{' '}
                 <a
                   href={`mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(
-                    'Permintaan DMCA — ataaDEV'
+                    'Permintaan DMCA: ataaDEV'
                   )}`}
                   className="font-mono text-xs text-[#C8A45D] underline decoration-[#C8A45D]/40 underline-offset-4 hover:decoration-[#C8A45D]"
                 >

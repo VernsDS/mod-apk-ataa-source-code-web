@@ -7,6 +7,7 @@ interface ModCoverProps {
   title: string;
   className?: string;
   aspectClassName?: string;
+  objectPosition?: 'top' | 'center';
   priority?: boolean;
 }
 
@@ -16,9 +17,11 @@ export function ModCover({
   title,
   className = '',
   aspectClassName = 'aspect-square',
+  objectPosition = 'top',
   priority = false,
 }: ModCoverProps) {
   const [hasError, setHasError] = useState(false);
+  const positionClass = objectPosition === 'center' ? 'object-center' : 'object-top';
 
   return (
     <div
@@ -31,7 +34,7 @@ export function ModCover({
           loading={priority ? 'eager' : 'lazy'}
           referrerPolicy="no-referrer"
           onError={() => setHasError(true)}
-          className="h-full w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          className={`h-full w-full object-cover ${positionClass} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]`}
         />
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_70%_25%,rgba(200,164,93,0.16),transparent_60%),linear-gradient(135deg,#141411_0%,#0B0B09_100%)] p-6 text-center">

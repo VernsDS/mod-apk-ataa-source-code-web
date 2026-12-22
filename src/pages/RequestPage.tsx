@@ -21,14 +21,14 @@ export function RequestPage() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   usePageSeo({
-    title: 'Request Mod — ataaDEV',
+    title: 'Request Mod · ataaDEV',
     description:
       'Kirim permintaan mod APK ke ataaDEV melalui email bisnis atau Telegram resmi. Gunakan bot cadangan jika akun terkena limit.',
     path: '/request',
   });
 
   const formattedMessage = [
-    `Request Mod — ${SITE_CONFIG.brand}`,
+    `Request Mod: ${SITE_CONFIG.brand}`,
     `Nama game: ${form.gameName.trim() || '-'}`,
     `Versi target: ${form.version.trim() || '-'}`,
     `Tautan Play Store: ${form.playStoreLink.trim() || '-'}`,

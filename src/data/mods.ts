@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
   brand: 'ataaDEV',
-  siteTitle: 'ataaDEV — Katalog APK Mod',
+  siteTitle: 'ataaDEV · Katalog APK Mod',
   siteDescription:
     'Katalog rilis APK mod kurasi ataaDEV. Cek versi, ukuran byte, hash SHA-256 lokal, panduan instalasi aman, dan unduh langsung tanpa ribet.',
   canonicalBase: 'https://mod-apk.ataa.my.id',
@@ -19,30 +19,33 @@ export interface ModFeatureItem {
   id: string;
   title: string;
   summary: string;
-  meta: string;
-  activationTitle: string;
-  activationSteps: string[];
+  meta?: string;
+  activationTitle?: string;
+  activationSteps?: string[];
 }
 
 export interface ModRelease {
   slug: string;
   name: string;
   shortName: string;
-  category: 'Simulator';
-  version: string;
-  versionCode: number;
-  buildNote: string;
-  sizeBytes: number;
-  sizeBytesFormatted: string;
-  sizeMBLabel: string;
-  sizeMiBLabel: string;
-  sha256: string;
-  platform: string;
+  category: 'Simulator' | 'Survival';
+  modBy?: string;
+  version?: string;
+  versionCode?: number;
+  buildNote?: string;
+  sizeBytes?: number;
+  sizeBytesFormatted?: string;
+  sizeMBLabel?: string;
+  sizeMiBLabel?: string;
+  sha256?: string;
+  platform?: string;
   downloadUrl: string;
+  downloadMode?: 'redirect' | 'direct';
   coverImage: string;
   coverAlt: string;
+  objectPosition?: 'top' | 'center';
   tagline: string;
-  loadingLines: string[];
+  loadingLines?: string[];
   features: ModFeatureItem[];
 }
 
@@ -50,7 +53,7 @@ export const MOD_CATALOG: ModRelease[] = [
   {
     slug: 'orang-susah-prabowo',
     name: 'ORANG SUSAH SIMULATOR INDONESIA MOD PRABOWO',
-    shortName: 'Orang Susah Simulator — Mod Prabowo',
+    shortName: 'Orang Susah Simulator · Mod Prabowo',
     category: 'Simulator',
     version: 'v0.1.14',
     versionCode: 14,
@@ -63,9 +66,11 @@ export const MOD_CATALOG: ModRelease[] = [
     platform: 'Android APK',
     downloadUrl:
       'https://drive.usercontent.google.com/download?id=1huK9tIEo3ZF7RHcWbM7z5_AEklvNYvja&export=download&confirm=t',
+    downloadMode: 'redirect',
     coverImage: '/assets/aistudio/image_24c960bf.png',
     coverAlt:
       'Ikon APK Orang Susah Simulator Indonesia Mod Prabowo menampilkan karakter bertopi abu-abu membawa karung dengan latar gerobak dan Monas.',
+    objectPosition: 'top',
     tagline:
       'Modifikasi simulator kehidupan lokal dengan skin Prabowo Presiden & Teddy Seskab, tombol pengawal Teddy, menu Settings Mods, Kebun Sawit, dan ekspor impor save.',
     loadingLines: ['made by ataaa', 'please wait a moment..', 'made just for fun'],
@@ -228,9 +233,31 @@ export const MOD_CATALOG: ModRelease[] = [
       },
     ],
   },
+  {
+    slug: 'project-deadzone',
+    name: 'Project Deadzone Mod APK',
+    shortName: 'Project Deadzone Mod APK',
+    category: 'Survival',
+    modBy: 'hmmodz',
+    downloadUrl: 'https://sfl.gl/NYHHKXrP',
+    downloadMode: 'direct',
+    coverImage: '/assets/aistudio/image_409bd406.png',
+    coverAlt:
+      'Screenshot gameplay Project Deadzone Mod APK menampilkan linggis, indikator status, peta mini, dan tombol aksi di layar.',
+    objectPosition: 'center',
+    tagline: 'Unlocked All Feature · Mod by hmmodz.',
+    features: [
+      {
+        id: 'unlocked-all-feature',
+        title: 'Unlocked All Feature',
+        summary: 'Fitur mod utama pada rilis ini.',
+        meta: 'Mod by hmmodz',
+      },
+    ],
+  },
 ];
 
-export const MOD_CATEGORIES = ['Semua', 'Simulator'] as const;
+export const MOD_CATEGORIES = ['Semua', 'Simulator', 'Survival'] as const;
 export type ModCategoryFilter = (typeof MOD_CATEGORIES)[number];
 
 export function getModBySlug(slug: string): ModRelease | undefined {

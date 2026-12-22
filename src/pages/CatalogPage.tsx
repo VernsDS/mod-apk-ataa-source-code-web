@@ -36,13 +36,14 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
         item.name.toLowerCase().includes(q) ||
         item.shortName.toLowerCase().includes(q) ||
         item.slug.toLowerCase().includes(q) ||
-        item.version.toLowerCase().includes(q) ||
+        (item.version ? item.version.toLowerCase().includes(q) : false) ||
+        (item.modBy ? item.modBy.toLowerCase().includes(q) : false) ||
         item.category.toLowerCase().includes(q)
       );
     });
   }, [query, activeCategory]);
 
-  const latestMod = MOD_CATALOG[0];
+  const categoryCount = MOD_CATEGORIES.length - 1;
 
   const handleOpenMod = (e: React.MouseEvent<HTMLAnchorElement>, slug: string) => {
     e.preventDefault();
@@ -79,7 +80,7 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
               Katalog APK mod kurasi ataaDEV.
             </h1>
             <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-[#A6A295]">
-              Pilih rilis di bawah untuk membuka rincian fitur, panduan aktivasi, prosedur update save aman, dan cek SHA-256.
+              Pilih rilis di bawah untuk membuka halaman detail, informasi fitur mod, dan tautan unduhan resmi.
             </p>
           </motion.div>
 
@@ -94,7 +95,7 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Cari nama mod, versi, atau slug..."
+                placeholder="Cari nama mod, versi, kategori, atau pembuat..."
                 aria-label="Cari katalog APK mod"
                 className="h-12 w-full rounded-md border border-[#3A362C] bg-[#141411]/95 pl-10 pr-10 text-sm text-[#F2F0E8] placeholder:text-[#787366] transition-colors duration-150 focus:border-[#C8A45D] focus:outline-none"
               />
@@ -146,15 +147,9 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-[#787366]">Versi terbaru</dt>
+              <dt className="text-xs text-[#787366]">Kategori</dt>
               <dd className="mt-1 font-mono text-lg font-medium text-[#C8A45D]">
-                {latestMod.version}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs text-[#787366]">Ukuran APK</dt>
-              <dd className="mt-1 font-mono text-lg font-medium text-[#F2F0E8]">
-                {latestMod.sizeMBLabel}
+                {categoryCount}
               </dd>
             </div>
             <div>
@@ -163,11 +158,17 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                 SHA-256
               </dd>
             </div>
+            <div>
+              <dt className="text-xs text-[#787366]">Akses katalog</dt>
+              <dd className="mt-1 font-mono text-lg font-medium text-[#F2F0E8]">
+                Gratis
+              </dd>
+            </div>
           </dl>
         </div>
       </section>
 
-      {/* Catalog Card Grid ONLY — strictly no feature bento, screenshots bento, or changelog */}
+      {/* Catalog Card Grid ONLY: strictly no feature bento, screenshots bento, or changelog */}
       <section className="mx-auto max-w-[1160px] px-5 py-14 sm:px-8 sm:py-16">
         <div className="mb-8 flex items-end justify-between gap-4 border-b border-[#262520] pb-4">
           <h2 className="font-display text-xl font-semibold text-[#F2F0E8]">
@@ -224,6 +225,7 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                       title={mod.name}
                       priority={index === 0}
                       aspectClassName="aspect-square"
+                      objectPosition={mod.objectPosition ?? 'top'}
                       className="group-hover:[&_img]:scale-[1.02]"
                     />
                   </div>
@@ -231,10 +233,24 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#A6A295]">
                       <span className="text-[#C8A45D]">{mod.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{mod.version}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{mod.sizeMBLabel}</span>
+                      {mod.version && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{mod.version}</span>
+                        </>
+                      )}
+                      {mod.sizeMBLabel && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{mod.sizeMBLabel}</span>
+                        </>
+                      )}
+                      {!mod.version && mod.modBy && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>Mod by {mod.modBy}</span>
+                        </>
+                      )}
                     </div>
 
                     <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-[#F2F0E8] transition-colors duration-150 group-hover:text-[#C8A45D]">
